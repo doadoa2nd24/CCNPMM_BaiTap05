@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const sendEmail = require('../utils/sendEmail');
 
-// 📌 Đăng ký
+//  Đăng ký
 exports.register = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -27,7 +27,7 @@ exports.register = async (req, res) => {
   }
 };
 
-// 📌 Đăng nhập
+//  Đăng nhập
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -49,7 +49,7 @@ exports.login = async (req, res) => {
   }
 };
 
-// 📌 Quên mật khẩu
+//  Quên mật khẩu
 exports.forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -76,7 +76,7 @@ exports.forgotPassword = async (req, res) => {
   }
 };
 
-// 📌 Reset mật khẩu
+//  Reset mật khẩu
 exports.resetPassword = async (req, res) => {
   try {
     const user = await User.findOne({
