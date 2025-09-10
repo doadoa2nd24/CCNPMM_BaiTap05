@@ -14,12 +14,12 @@ export const register = (data) => {
 
 // Forgot Password
 export const forgotPassword = (data) => {
-  return axios.post(`${API_URL}/forgot-password`, data);
+  return axios.post(`${API_URL}/forgotpassword`, data);
 };
 
 // Reset Password
-export const resetPassword = (data) => {
-  return axios.post(`${API_URL}/reset-password`, data);
+export const resetPassword = (token, data) => {
+  return axios.post(`${API_URL}/resetpassword/${token}`, data);
 };
 
 // 👇 Thêm hàm apiMe để fix lỗi

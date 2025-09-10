@@ -1,16 +1,26 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";  // <-- thêm
 import { login } from "../services/api";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
+  const navigate = useNavigate(); // <-- thêm
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const res = await login({ email, password });
-      setMsg("Login successful, token: " + res.data.token);
+
+      // Lưu token vào localStorage
+      localStorage.setItem("token", res.data.token);
+
+      // Thông báo thành công
+      setMsg("Login successful!");
+
+      // Chuyển trang sang Home
+      navigate("/home");
     } catch (err) {
       setMsg(err.response?.data?.message || "Error");
     }
